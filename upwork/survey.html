@@ -1,0 +1,256 @@
+<!doctype html><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weights</title><style>
+*{box-sizing:border-box}
+body{font:15px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif;color:#1B2430;
+     margin:0 auto;padding:40px 32px 64px;max-width:1080px;background:#fff}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:19px;margin:36px 0 10px}
+.sub{color:#7C8794;margin:0 0 20px}
+.warn{background:#FBF4E9;border-left:4px solid #D89030;padding:14px 20px;
+      border-radius:5px;margin:0 0 24px;font-size:14px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+   color:#7C8794;padding:0 10px 8px 0;font-weight:600}
+td{padding:10px 10px 10px 0;border-top:1px solid #E3E8ED;vertical-align:top}
+.sig{font-weight:600;width:210px}
+.why{color:#A8B1BC;font-size:12.5px;line-height:1.45}
+input[type=range]{width:160px;vertical-align:middle}
+input[type=number]{width:72px;padding:5px 7px;border:1px solid #E3E8ED;
+                   border-radius:5px;font:inherit;font-size:14px;
+                   text-align:right}
+#sum{font-size:17px;font-weight:700;padding:12px 18px;border-radius:8px;
+     margin:16px 0 0;display:inline-block}
+table.ranking{width:100%;border-collapse:collapse;margin:0 0 6px}
+table.ranking td{border-top:1px solid #E3E8ED;padding:11px 8px;
+                 vertical-align:middle}
+td.pos{font-weight:700;color:#7C8794;width:34px;font-size:13px}
+td.nm{font-weight:600}
+td.sc{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;
+      width:80px}
+td.mv{font-size:12px;width:96px;text-align:right}
+.bar{height:6px;border-radius:3px;background:#E3E8ED;margin-top:5px;
+     overflow:hidden}
+.bar i{display:block;height:6px;background:#55738F}
+.ref{border:1px dashed #E3E8ED;border-radius:8px;padding:10px 14px;
+     margin:0 0 7px;color:#7C8794;font-size:13.5px}
+.ref b{color:#B23A3A}
+textarea{width:100%;height:230px;font:12.5px/1.5 "Courier New",monospace;
+         padding:14px;border:1px solid #E3E8ED;border-radius:8px;margin-top:8px}
+button{font:inherit;padding:9px 16px;border-radius:7px;border:1px solid #1B2430;
+       background:#1B2430;color:#fff;cursor:pointer;font-weight:600}
+.note{color:#7C8794;font-size:13px;margin:0 0 12px}
+footer{color:#A8B1BC;font-size:12px;margin-top:44px;border-top:1px solid #E3E8ED;
+       padding-top:14px}
+code{background:#F2F5F7;padding:1px 5px;border-radius:3px;font-size:12.5px}
+</style>
+<h1>Set the weights</h1>
+<p class=sub>The six coefficients in <code>survey.json</code>, last registered
+on <b>2026-12-02</b>. Six signals, and they must add up to 1.</p>
+
+<div class=warn><b>Use this before a measurement, not after one.</b>
+Dragging a weight while looking at a ranking is how you arrive at the answer
+you already wanted — which is the reason the weights are committed before the
+data is collected. Change them here, paste the file back, commit it with a
+sentence saying why, and <i>then</i> measure.</div>
+
+<h2>The weights</h2>
+<table><tr><th>Signal</th><th>Weight</th><th>Why it is there</th></tr>
+<tr><td class=sig>Is demand rising?</td><td><input type=range id="r-demand_trend" min=0 max=0.6 step=0.01 value="0.25"> <input type=number id="w-demand_trend" min=0 max=1 step=0.01 value="0.25"></td><td class=why>Slope of jobs per week across the measurement period, as a fraction of the mean. The heaviest weight, because an investment buys into a segment&#x27;s future rather than its present. A quiet, well-paid, undemanding segment that is shrinking is the most expensive mistake available here - everything about it looks right until the work runs out, and by then the months are spent.</td></tr><tr><td class=sig>Do clients come back?</td><td><input type=range id="r-repeat_clients" min=0 max=0.6 step=0.01 value="0.2"> <input type=number id="w-repeat_clients" min=0 max=1 step=0.01 value="0.2"></td><td class=why>Share of postings from clients with five or more prior hires. This is what makes an investment compound rather than accumulate: in a segment of repeat buyers one delivered contract produces the next one, and a reputation earns interest. In a segment of one-time buyers every contract is won from zero again, however good the last one was.</td></tr><tr><td class=sig>How big is a job?</td><td><input type=range id="r-contract_value" min=0 max=0.6 step=0.01 value="0.2"> <input type=number id="w-contract_value" min=0 max=1 step=0.01 value="0.2"></td><td class=why>Median value of a contract in the segment - the fixed-price amount, or the hourly rate times the typical engagement. Investing means a ramp has to be paid back, so the size of a single engagement matters more than the count of them. A segment of $200 jobs can be busy and still never repay the months spent learning it.</td></tr><tr><td class=sig>How hard to get into?</td><td><input type=range id="r-barrier" min=0 max=0.6 step=0.01 value="0.15"> <input type=number id="w-barrier" min=0 max=1 step=0.01 value="0.15"></td><td class=why>Share of postings asking for expert-level experience, combined with median client spend. Deliberately scored the RIGHT way up: difficulty is an asset to somebody who is investing and a liability to somebody passing through. A segment anyone can enter tomorrow cannot be invested in, because the thing built there is worth nothing the moment it works. This is where the harness belongs - it is a barrier that has already been paid for.</td></tr><tr><td class=sig>Are prices rising?</td><td><input type=range id="r-price_trend" min=0 max=0.6 step=0.01 value="0.1"> <input type=number id="w-price_trend" min=0 max=1 step=0.01 value="0.1"></td><td class=why>Slope of median contract value across the period, as a fraction of the mean. Rates rising means demand outpacing supply, which is the condition under which an investment appreciates. Rates falling means the opposite, and it usually starts before volume does.</td></tr><tr><td class=sig>How much work is there?</td><td><input type=range id="r-volume" min=0 max=0.6 step=0.01 value="0.1"> <input type=number id="w-volume" min=0 max=1 step=0.01 value="0.1"></td><td class=why>Jobs per week, in absolute terms. Low weight on purpose: past the point where a pipeline can be filled, more volume is not more valuable to one person, and weighting it higher would just rank the biggest categories first. It is here to stop a segment of three excellent jobs a quarter from winning on the other five signals.</td></tr></table>
+<div id=sum style="background:#ECF5F0;color:#2E7D5B">Weights add up to
+ 1.00</div>
+
+<h2>What it does to the ranking</h2>
+<p class=note>Previewed against <b>segments/example.json</b>. The arrows compare with the
+committed weights. This is a preview, not a result — <code>bid score</code> on
+real measurements is the thing that decides anything.</p>
+<table class=ranking><tbody id=ranking><tr><td class=pos>#1</td><td class=nm>Flat, but pays well<div class=bar><i style="width:100.0%"></i></div></td><td class=sc>0.6697</td><td class=mv style="color:#A8B1BC">—</td></tr><tr><td class=pos>#2</td><td class=nm>Growing, modest contracts<div class=bar><i style="width:84.7%"></i></div></td><td class=sc>0.5672</td><td class=mv style="color:#A8B1BC">—</td></tr><tr><td class=pos>#3</td><td class=nm>Small jobs, one-time buyers<div class=bar><i style="width:32.3%"></i></div></td><td class=sc>0.2161</td><td class=mv style="color:#A8B1BC">—</td></tr></tbody></table>
+<p class=note id=moved>Arrows appear once a weight is moved.</p>
+
+<h2>Not scored at all</h2>
+<p class=note>These never reach the arithmetic, so no weight you choose can
+rescue them.</p>
+<div class=ref><b>Shrinking, excellent otherwise</b> — demand is shrinking (-6.0% a week). No weight elsewhere is high enough to make a declining market worth years.</div><div class=ref><b>Too thin to judge</b> — only 9 jobs sampled, below the floor of 30; 1.0 jobs a week, below the floor of 2 — quiet because there is nothing here; only 2 weekly sample(s); a trend needs 4, and the two heaviest signals here are trends</div>
+
+<h2>The file</h2>
+<p class=note>Paste this over <code>survey.json</code>. The registration date
+is set to today, because weights registered on a date they were not chosen is
+the one thing this whole arrangement exists to prevent.</p>
+<button id=copy>Copy</button> <button id=reset
+ style="background:#fff;color:#1B2430">Reset to committed</button>
+<span class=note id=copied></span>
+<textarea id=json spellcheck=false>{
+  &quot;_what&quot;: &quot;Stage 0 of docs/method.md. Weights, anchors and decision rules, committed BEFORE the measurement they score. The git timestamp on this file is the evidence they came first, which is the only thing that makes the ranking afterwards worth anything. Weights picked after seeing a ranking are not weights, they are a conclusion written backwards.&quot;,
+  &quot;_horizon&quot;: &quot;This scores a niche as an INVESTMENT - somewhere to put months of work and build an asset that compounds - not as a place to find a job this week. The two questions have different answers and must not share a scoring function. Cash flow is handled separately by the qualify block in bid.json, which judges one posting at a time and does not care which segment it came from. Mixing them is how an investment gets chosen for a reason that expires in a fortnight.&quot;,
+  &quot;_changing_this&quot;: &quot;Allowed and expected, as a commit that says why, made BEFORE the next measurement. Not as an adjustment made while looking at a ranking that came out wrong. tests/run.py asserts the weights sum to 1 and that every signal has an implementation.&quot;,
+  &quot;registered&quot;: &quot;2026-12-02&quot;,
+  &quot;window_days&quot;: 7,
+  &quot;gates&quot;: {
+    &quot;_what&quot;: &quot;Before anything is scored. Failing any of these is CANNOT JUDGE - listed separately with the reason, never ranked low.&quot;,
+    &quot;min_sampled_jobs&quot;: 30,
+    &quot;min_jobs_per_week&quot;: 2,
+    &quot;min_weekly_samples&quot;: 4,
+    &quot;_min_weekly_samples&quot;: &quot;A trend cannot be read from a snapshot, and the two signals that matter most here are trends. One measurement produces a ranking of where things stand today, which is precisely the question an investment does not ask.&quot;
+  },
+  &quot;signals&quot;: {
+    &quot;_what&quot;: &quot;Each maps a measured figure onto 0..1 through the stated floor and ceiling. The anchors are ABSOLUTE, not min-max across whatever happened to be measured: a min-max score moves when the cohort moves, so runs weeks apart would not be comparable - and comparing runs over time is the whole method.&quot;,
+    &quot;demand_trend&quot;: {
+      &quot;weight&quot;: 0.25,
+      &quot;what&quot;: &quot;Slope of jobs per week across the measurement period, as a fraction of the mean. The heaviest weight, because an investment buys into a segment&#x27;s future rather than its present. A quiet, well-paid, undemanding segment that is shrinking is the most expensive mistake available here - everything about it looks right until the work runs out, and by then the months are spent.&quot;,
+      &quot;floor&quot;: -0.25,
+      &quot;ceiling&quot;: 0.25,
+      &quot;higher_is_better&quot;: true
+    },
+    &quot;repeat_clients&quot;: {
+      &quot;weight&quot;: 0.2,
+      &quot;what&quot;: &quot;Share of postings from clients with five or more prior hires. This is what makes an investment compound rather than accumulate: in a segment of repeat buyers one delivered contract produces the next one, and a reputation earns interest. In a segment of one-time buyers every contract is won from zero again, however good the last one was.&quot;,
+      &quot;floor&quot;: 0.1,
+      &quot;ceiling&quot;: 0.6,
+      &quot;higher_is_better&quot;: true
+    },
+    &quot;contract_value&quot;: {
+      &quot;weight&quot;: 0.2,
+      &quot;what&quot;: &quot;Median value of a contract in the segment - the fixed-price amount, or the hourly rate times the typical engagement. Investing means a ramp has to be paid back, so the size of a single engagement matters more than the count of them. A segment of $200 jobs can be busy and still never repay the months spent learning it.&quot;,
+      &quot;floor&quot;: 300,
+      &quot;ceiling&quot;: 5000,
+      &quot;higher_is_better&quot;: true
+    },
+    &quot;barrier&quot;: {
+      &quot;weight&quot;: 0.15,
+      &quot;what&quot;: &quot;Share of postings asking for expert-level experience, combined with median client spend. Deliberately scored the RIGHT way up: difficulty is an asset to somebody who is investing and a liability to somebody passing through. A segment anyone can enter tomorrow cannot be invested in, because the thing built there is worth nothing the moment it works. This is where the harness belongs - it is a barrier that has already been paid for.&quot;,
+      &quot;floor&quot;: 0.1,
+      &quot;ceiling&quot;: 0.6,
+      &quot;higher_is_better&quot;: true
+    },
+    &quot;price_trend&quot;: {
+      &quot;weight&quot;: 0.1,
+      &quot;what&quot;: &quot;Slope of median contract value across the period, as a fraction of the mean. Rates rising means demand outpacing supply, which is the condition under which an investment appreciates. Rates falling means the opposite, and it usually starts before volume does.&quot;,
+      &quot;floor&quot;: -0.2,
+      &quot;ceiling&quot;: 0.2,
+      &quot;higher_is_better&quot;: true
+    },
+    &quot;volume&quot;: {
+      &quot;weight&quot;: 0.1,
+      &quot;what&quot;: &quot;Jobs per week, in absolute terms. Low weight on purpose: past the point where a pipeline can be filled, more volume is not more valuable to one person, and weighting it higher would just rank the biggest categories first. It is here to stop a segment of three excellent jobs a quarter from winning on the other five signals.&quot;,
+      &quot;floor&quot;: 2,
+      &quot;ceiling&quot;: 25,
+      &quot;higher_is_better&quot;: true
+    }
+  },
+  &quot;not_scored&quot;: {
+    &quot;_what&quot;: &quot;Measured and reported, deliberately given no weight. Saying why is part of the pre-registration - a signal dropped silently is a signal somebody will re-add later without knowing it was considered.&quot;,
+    &quot;contention&quot;: &quot;Median proposals per job. It is the right signal for the cash-flow question and the wrong one here. How contested a segment is today says little about how contested it will be once the asset is built, and optimising an investment for a number that moves weekly is how you end up invested in whatever happened to be quiet the month you looked. It stays in the report as a diagnostic, and it still drives which individual jobs get bid on through bid.json.&quot;,
+    &quot;freshness&quot;: &quot;Share of postings three days old or less. A bidding signal, not an investment one.&quot;,
+    &quot;fixed_share&quot;: &quot;Share priced as fixed scope. Matters for a first contract, says nothing about whether a segment is worth years.&quot;
+  },
+  &quot;thresholds&quot;: {
+    &quot;_what&quot;: &quot;The figures the signals are measured against. Separate from bid.json&#x27;s qualify block, which judges one posting; these describe a segment.&quot;,
+    &quot;repeat_client_hires&quot;: 5,
+    &quot;expert_level&quot;: &quot;EXPERT&quot;,
+    &quot;high_spend_client_usd&quot;: 10000,
+    &quot;quiet_proposals&quot;: 15
+  },
+  &quot;decision&quot;: {
+    &quot;_what&quot;: &quot;An investment is not adopted from one ranking. Measuring many segments and taking the best guarantees the winner is partly real and partly luck, and the longer the commitment the more that matters.&quot;,
+    &quot;top_n&quot;: 5,
+    &quot;required_top_runs&quot;: 3,
+    &quot;of_last_runs&quot;: 4,
+    &quot;holdout_gap_days&quot;: 7,
+    &quot;tie_within&quot;: 0.05,
+    &quot;reject_if_declining&quot;: true,
+    &quot;_reject_if_declining&quot;: &quot;A segment whose demand trend is negative is not adopted whatever else it scores. This overrides the ranking: there is no weight high enough elsewhere to make a shrinking market worth years.&quot;
+  }
+}</textarea>
+
+<footer>Normalising happens in <code>bid/score.py</code>; this page only
+multiplies and adds. The rules have one implementation.</footer>
+<script>const DATA = {"signals": {"demand_trend": {"weight": 0.25}, "repeat_clients": {"weight": 0.2}, "contract_value": {"weight": 0.2}, "barrier": {"weight": 0.15}, "price_trend": {"weight": 0.1}, "volume": {"weight": 0.1}}, "order": ["demand_trend", "repeat_clients", "contract_value", "barrier", "price_trend", "volume"], "ready": [{"segment": "Growing, modest contracts", "sampled": 44, "spread": 0.0413, "signals": {"demand_trend": 0.86, "repeat_clients": 0.6, "contract_value": 0.234, "barrier": 0.6, "price_trend": 0.65, "volume": 0.3043}, "measured": {"demand_trend": 0.18, "repeat_clients": 0.4, "contract_value": 1400, "barrier": 0.4, "price_trend": 0.06, "volume": 9}}, {"segment": "Flat, but pays well", "sampled": 38, "spread": 0.0444, "signals": {"demand_trend": 0.54, "repeat_clients": 0.72, "contract_value": 0.9149, "barrier": 0.84, "price_trend": 0.6, "volume": 0.2174}, "measured": {"demand_trend": 0.02, "repeat_clients": 0.46, "contract_value": 4600, "barrier": 0.52, "price_trend": 0.04, "volume": 7}}, {"segment": "Small jobs, one-time buyers", "sampled": 31, "spread": 0.0492, "signals": {"demand_trend": 0.52, "repeat_clients": 0.1, "contract_value": 0.0319, "barrier": 0.04, "price_trend": 0.45, "volume": 0.087}, "measured": {"demand_trend": 0.01, "repeat_clients": 0.15, "contract_value": 450, "barrier": 0.12, "price_trend": -0.02, "volume": 4}}], "survey": {"_what": "Stage 0 of docs/method.md. Weights, anchors and decision rules, committed BEFORE the measurement they score. The git timestamp on this file is the evidence they came first, which is the only thing that makes the ranking afterwards worth anything. Weights picked after seeing a ranking are not weights, they are a conclusion written backwards.", "_horizon": "This scores a niche as an INVESTMENT - somewhere to put months of work and build an asset that compounds - not as a place to find a job this week. The two questions have different answers and must not share a scoring function. Cash flow is handled separately by the qualify block in bid.json, which judges one posting at a time and does not care which segment it came from. Mixing them is how an investment gets chosen for a reason that expires in a fortnight.", "_changing_this": "Allowed and expected, as a commit that says why, made BEFORE the next measurement. Not as an adjustment made while looking at a ranking that came out wrong. tests/run.py asserts the weights sum to 1 and that every signal has an implementation.", "registered": "2026-12-02", "window_days": 7, "gates": {"_what": "Before anything is scored. Failing any of these is CANNOT JUDGE - listed separately with the reason, never ranked low.", "min_sampled_jobs": 30, "min_jobs_per_week": 2, "min_weekly_samples": 4, "_min_weekly_samples": "A trend cannot be read from a snapshot, and the two signals that matter most here are trends. One measurement produces a ranking of where things stand today, which is precisely the question an investment does not ask."}, "signals": {"_what": "Each maps a measured figure onto 0..1 through the stated floor and ceiling. The anchors are ABSOLUTE, not min-max across whatever happened to be measured: a min-max score moves when the cohort moves, so runs weeks apart would not be comparable - and comparing runs over time is the whole method.", "demand_trend": {"weight": 0.25, "what": "Slope of jobs per week across the measurement period, as a fraction of the mean. The heaviest weight, because an investment buys into a segment's future rather than its present. A quiet, well-paid, undemanding segment that is shrinking is the most expensive mistake available here - everything about it looks right until the work runs out, and by then the months are spent.", "floor": -0.25, "ceiling": 0.25, "higher_is_better": true}, "repeat_clients": {"weight": 0.2, "what": "Share of postings from clients with five or more prior hires. This is what makes an investment compound rather than accumulate: in a segment of repeat buyers one delivered contract produces the next one, and a reputation earns interest. In a segment of one-time buyers every contract is won from zero again, however good the last one was.", "floor": 0.1, "ceiling": 0.6, "higher_is_better": true}, "contract_value": {"weight": 0.2, "what": "Median value of a contract in the segment - the fixed-price amount, or the hourly rate times the typical engagement. Investing means a ramp has to be paid back, so the size of a single engagement matters more than the count of them. A segment of $200 jobs can be busy and still never repay the months spent learning it.", "floor": 300, "ceiling": 5000, "higher_is_better": true}, "barrier": {"weight": 0.15, "what": "Share of postings asking for expert-level experience, combined with median client spend. Deliberately scored the RIGHT way up: difficulty is an asset to somebody who is investing and a liability to somebody passing through. A segment anyone can enter tomorrow cannot be invested in, because the thing built there is worth nothing the moment it works. This is where the harness belongs - it is a barrier that has already been paid for.", "floor": 0.1, "ceiling": 0.6, "higher_is_better": true}, "price_trend": {"weight": 0.1, "what": "Slope of median contract value across the period, as a fraction of the mean. Rates rising means demand outpacing supply, which is the condition under which an investment appreciates. Rates falling means the opposite, and it usually starts before volume does.", "floor": -0.2, "ceiling": 0.2, "higher_is_better": true}, "volume": {"weight": 0.1, "what": "Jobs per week, in absolute terms. Low weight on purpose: past the point where a pipeline can be filled, more volume is not more valuable to one person, and weighting it higher would just rank the biggest categories first. It is here to stop a segment of three excellent jobs a quarter from winning on the other five signals.", "floor": 2, "ceiling": 25, "higher_is_better": true}}, "not_scored": {"_what": "Measured and reported, deliberately given no weight. Saying why is part of the pre-registration - a signal dropped silently is a signal somebody will re-add later without knowing it was considered.", "contention": "Median proposals per job. It is the right signal for the cash-flow question and the wrong one here. How contested a segment is today says little about how contested it will be once the asset is built, and optimising an investment for a number that moves weekly is how you end up invested in whatever happened to be quiet the month you looked. It stays in the report as a diagnostic, and it still drives which individual jobs get bid on through bid.json.", "freshness": "Share of postings three days old or less. A bidding signal, not an investment one.", "fixed_share": "Share priced as fixed scope. Matters for a first contract, says nothing about whether a segment is worth years."}, "thresholds": {"_what": "The figures the signals are measured against. Separate from bid.json's qualify block, which judges one posting; these describe a segment.", "repeat_client_hires": 5, "expert_level": "EXPERT", "high_spend_client_usd": 10000, "quiet_proposals": 15}, "decision": {"_what": "An investment is not adopted from one ranking. Measuring many segments and taking the best guarantees the winner is partly real and partly luck, and the longer the commitment the more that matters.", "top_n": 5, "required_top_runs": 3, "of_last_runs": 4, "holdout_gap_days": 7, "tie_within": 0.05, "reject_if_declining": true, "_reject_if_declining": "A segment whose demand trend is negative is not adopted whatever else it scores. This overrides the ranking: there is no weight high enough elsewhere to make a shrinking market worth years."}}};
+
+const S = DATA.signals, ORDER = DATA.order;
+const base = {}; ORDER.forEach(k => base[k] = S[k].weight);
+
+function weights() {
+  const w = {};
+  ORDER.forEach(k => w[k] = parseFloat(document.getElementById('w-' + k).value) || 0);
+  return w;
+}
+
+function rank(w) {
+  // Multiply and add. Every rule that matters already ran in Python.
+  return DATA.ready.map(seg => {
+    let total = 0;
+    ORDER.forEach(k => total += (seg.signals[k] || 0) * w[k]);
+    return { name: seg.segment, score: total, sampled: seg.sampled,
+             spread: seg.spread };
+  }).sort((a, b) => b.score - a.score);
+}
+
+const BEFORE = {};
+rank(base).forEach((r, i) => BEFORE[r.name] = i);
+
+function draw() {
+  const w = weights();
+  const sum = ORDER.reduce((t, k) => t + w[k], 0);
+
+  ORDER.forEach(k => {
+    document.getElementById('r-' + k).value = w[k];
+    document.getElementById('w-' + k).value = w[k].toFixed(2);
+  });
+
+  const box = document.getElementById('sum');
+  const ok = Math.abs(sum - 1) < 0.0005;
+  box.textContent = ok ? 'Weights add up to 1.00 ✓'
+                       : 'Weights add up to ' + sum.toFixed(2) + ' — must be 1.00';
+  box.style.background = ok ? '#ECF5F0' : '#FCEFEF';
+  box.style.color = ok ? '#2E7D5B' : '#B23A3A';
+
+  const rows = rank(w);
+  const top = rows.length ? rows[0].score : 1;
+  let moved = 0;
+  document.getElementById('ranking').innerHTML = rows.map((r, i) => {
+    const was = BEFORE[r.name];
+    const delta = was - i;
+    if (delta !== 0) moved += 1;
+    const mv = delta === 0 ? '<span style="color:#A8B1BC">—</span>'
+      : '<span style="color:' + (delta > 0 ? '#2E7D5B' : '#B23A3A') + '">'
+        + (delta > 0 ? '▲ ' : '▼ ') + Math.abs(delta) + '</span>';
+    return '<tr><td class=pos>#' + (i + 1) + '</td>'
+      + '<td class=nm>' + r.name
+      + '<div class=bar><i style="width:' + (100 * r.score / (top || 1)) + '%"></i></div>'
+      + '</td><td class=sc>' + r.score.toFixed(4) + '</td>'
+      + '<td class=mv>' + mv + '</td></tr>';
+  }).join('');
+
+  document.getElementById('moved').textContent = moved === 0
+    ? 'Nothing moved. On these figures the change you just made decides nothing — '
+      + 'which is worth knowing before a month of measuring.'
+    : moved + ' segment(s) changed place against the committed weights.';
+
+  const out = JSON.parse(JSON.stringify(DATA.survey));
+  ORDER.forEach(k => out.signals[k].weight = Math.round(w[k] * 1000) / 1000);
+  out.registered = new Date().toISOString().slice(0, 10);
+  document.getElementById('json').value = JSON.stringify(out, null, 2);
+}
+
+ORDER.forEach(k => {
+  ['r-', 'w-'].forEach(p =>
+    document.getElementById(p + k).addEventListener('input', e => {
+      const v = parseFloat(e.target.value) || 0;
+      document.getElementById('r-' + k).value = v;
+      document.getElementById('w-' + k).value = v;
+      draw();
+    }));
+});
+document.getElementById('reset').addEventListener('click', () => {
+  ORDER.forEach(k => { document.getElementById('r-' + k).value = base[k];
+                       document.getElementById('w-' + k).value = base[k]; });
+  draw();
+});
+document.getElementById('copy').addEventListener('click', () => {
+  const t = document.getElementById('json');
+  t.select(); document.execCommand('copy');
+  document.getElementById('copied').textContent =
+    'Copied. Paste over survey.json, commit it, then measure.';
+});
+draw();
+</script>

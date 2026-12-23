@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two local AI video pipelines — Le Hoang Quang Trung</title>
+<meta name="description" content="Faceless Studio renders a 25-minute YouTube sleep story every night; Affiliate Reels turns a Shopee or Lazada product into three Vietnamese Facebook Reels. Spring Boot, Ollama, ffmpeg, all running on one Mac.">
+<style>
+body{max-width:42em;margin:0 auto;padding:1em 1.25em 3em;font:17px/1.6 system-ui,sans-serif;color:#1d1d1d}
+h1{font-size:1.5em;line-height:1.25;margin:.2em 0 .1em}
+h2{font-size:1.15em;margin-top:2em;border-top:1px solid #e3e3e3;padding-top:1.1em}
+h3{font-size:1em;margin:1.4em 0 .2em}
+p,ul,ol{margin:.6em 0}
+ul,ol{padding-left:1.2em}
+li{margin:.35em 0}
+a{color:#0a58ca}
+nav{margin:.4em 0 1.4em;font-size:.95em}
+nav a{margin-right:1em}
+.sub{color:#555}
+.lede{font-size:1.06em}
+code{font-size:.9em;background:#f4f4f4;padding:.05em .3em;border-radius:3px}
+figure{margin:1.4em 0}
+video{display:block;width:100%;height:auto;background:#111;border-radius:4px}
+video.tall{max-width:320px}
+figcaption{margin-top:.5em;color:#666;font-size:.88em}
+footer{margin-top:2.5em;border-top:1px solid #e3e3e3;padding-top:1em;color:#555;font-size:.95em}
+</style>
+</head>
+<body>
+
+<h1>Two local AI video pipelines</h1>
+<p class="sub">Side projects by Le Hoang Quang Trung · December 2026</p>
+
+<nav>
+  <a href="../">← trunkle.win</a>
+  <a href="#faceless">Faceless Studio</a>
+  <a href="#reels">Affiliate Reels</a>
+</nav>
+
+<p class="lede">Both are Spring Boot apps that run on a single Mac: Ollama writes the text, a local
+TTS model does the voice, and ffmpeg renders the video. There are no API bills, and nothing leaves
+the machine. Most of the work wasn't in the models. It went into making the pipelines restartable,
+predictable and hard to break.</p>
+
+<h2 id="faceless">Faceless Studio: a sleep-story channel that runs overnight</h2>
+
+<figure>
+  <video controls preload="none" poster="sleep-story-poster.jpg" src="sleep-story-demo.mp4"></video>
+  <figcaption>The first 75 seconds of a 34-minute video the pipeline made on its own: story,
+  narration, ink-wash scenes and render.</figcaption>
+</figure>
+
+<p>Every night at 01:00 the app comes up with a new calming story and writes it, narrates it,
+paints the scenes and renders a ~25-minute video. It also makes a Short, a thumbnail and
+copy-paste titles, descriptions and tags. Every sixth story it joins the last six into a 2–3 hour
+compilation with chapters. Everything goes into a review queue, and keeping the channel going
+takes about ten minutes a week.</p>
+
+<h3>Decisions that mattered</h3>
+<ul>
+  <li><strong>Every step skips work that's already done.</strong> Edit one sentence and re-render,
+  and only one voice clip and one image are regenerated. After a crash you press the button again.</li>
+  <li><strong>The LLM never touches the narration.</strong> Code cuts the script into scenes at
+  sentence boundaries, and the model only writes image prompts. What's spoken is exactly what's
+  in the script.</li>
+  <li><strong>A video is a folder.</strong> Topic, script, scenes, cache and outputs are plain
+  files you can edit by hand. Backing up the channel means copying one directory.</li>
+  <li><strong>A human approves every upload.</strong> YouTube demonetizes fully unattended
+  channels, so each video rotates the story type, voice and visual style, and nothing is published
+  without review.</li>
+  <li><strong>Built for watch time.</strong> Each video ends with ten minutes of dark screen and
+  soft ambience, so the people it puts to sleep aren't woken up.</li>
+</ul>
+<p class="sub">Stack: Java 21, Spring Boot, Ollama, Kokoro TTS, ComfyUI (SDXL Lightning), ffmpeg.</p>
+
+<h2 id="reels">Affiliate Reels: a product link in, three Facebook Reels out</h2>
+
+<figure>
+  <video class="tall" controls preload="none" poster="reel-poster.jpg" src="reel-demo.mp4"></video>
+  <figcaption>A 19-second Vietnamese reel from the same pipeline: script, voice, motion, big text
+  and word-timed captions.</figcaption>
+</figure>
+
+<p>Paste a Shopee or Lazada product link. A Playwright-driven browser reads the listing (name,
+price, description and photos from its schema.org data) and creates the affiliate short link. A
+local LLM writes three scripts with different angles: problem→solution, value and curiosity.
+Three Vietnamese voices record them, and ffmpeg animates the photos into 1080×1920 reels of
+15–30 seconds with captions. The app also writes the post caption, hashtags, the disclosure and a
+first comment with the link.</p>
+
+<h3>Surviving websites that change every week</h3>
+<ul>
+  <li><strong>Elements are found by their visible names</strong>, in Vietnamese and English, never
+  by CSS selectors.</li>
+  <li><strong>Each affiliate site is described in config</strong> (URL, input box, button, link
+  pattern), so most breakages are a settings fix, not a code change.</li>
+  <li><strong>Every failure saves a screenshot</strong> of exactly where it stopped.</li>
+  <li><strong>The scripts only use facts the user supplied</strong>, so the model can't invent
+  product claims. Editing one line re-records only that line.</li>
+</ul>
+<p class="sub">Stack: Java 21, Spring Boot, Playwright for Java, Ollama (qwen2.5 14B), VieNeu-TTS, ffmpeg.</p>
+
+<h2>Work with me</h2>
+<p>If you have a pipeline that has to keep running unattended, or an automation that breaks
+every time a third-party site changes, that's the kind of backend work I take on.
+<a href="../#cv">My CV</a> is on the home page.</p>
+
+<footer>
+  <a href="../">trunkle.win</a> · Le Hoang Quang Trung · Da Nang, Vietnam
+</footer>
+
+</body>
+</html>
